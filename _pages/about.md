@@ -17,7 +17,7 @@ latest_posts:
 ---
 
 I am a permanent researcher at KTH Royal Institute of Technology,
-Stockholm, Sweden, and a Senior Member of IEEE. My research lies at the intersection of applied mathematics, statistical signal processing, inverse problems, optimization, and artificial intelligence.
+Stockholm, Sweden, and a Senior Member of IEEE. I am also a faculty member of [Digital Futures](https://www.digitalfutures.kth.se/). My research lies at the intersection of applied mathematics, statistical signal processing, inverse problems, optimization, and artificial intelligence.
 
 I am particularly interested in developing mathematical foundations and computational methods for recovering information from incomplete, noisy, and uncertain measurements. My research spans compressed sensing, continuous-domain super-resolution, blind inference, near-field sensing, and intelligent wireless systems.
 
