@@ -15,7 +15,8 @@ nav_order: 2
   <a href="#posters">Posters <span>{% bibliography_count --query @misc %}</span></a>
 </nav>
 
-{% include bib_search.liquid %}
+<p><input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter" aria-label="Filter publications"></p>
+<p id="publication-results" role="status" aria-live="polite" hidden></p>
 
 <div class="publications" id="publication-list">
   <section class="publication-group" id="preprints" aria-labelledby="preprints-title">
@@ -46,6 +47,68 @@ nav_order: 2
 
   </section>
 </div>
+
+<script>
+  /* The theme's default search treats every fragment as a query, including section links. */
+  (() => {
+    const field = document.getElementById("bibsearch");
+    const results = document.getElementById("publication-results");
+    const normalize = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const sections = Array.from(document.querySelectorAll("#publication-list section"), (section) => ({
+      section,
+      lists: Array.from(section.querySelectorAll("ol.bibliography"), (list) => ({
+        list,
+        year: list.previousElementSibling,
+        rows: Array.from(list.children, (row) => ({ row, text: normalize(row.textContent) })),
+      })),
+    }));
+    function filterPapers() {
+      const query = normalize(field.value.trim());
+      const words = query.split(/\s+/);
+      let total = 0;
+      for (const { section, lists } of sections) {
+        let count = 0;
+        for (const { list, year, rows } of lists) {
+          let matches = 0;
+          for (const { row, text } of rows) {
+            row.hidden = !words.every((word) => text.includes(word));
+            if (!row.hidden) matches++;
+          }
+          list.hidden = matches === 0;
+          if (year && year.matches("h2.bibliography")) year.hidden = list.hidden;
+          count += matches;
+        }
+        section.hidden = count === 0;
+        total += count;
+      }
+      results.hidden = !query;
+      results.textContent = total ? total + (total === 1 ? " result" : " results") : "No matching publications. Try a different title, author, or year.";
+    }
+    function clearFilter() {
+      field.value = "";
+      filterPapers();
+    }
+    function followFragment() {
+      let key = location.hash.slice(1);
+      try { key = decodeURIComponent(key); } catch { return; }
+      const target = document.getElementById(key);
+      if (target || !key) {
+        clearFilter();
+        if (target) target.scrollIntoView();
+      } else {
+        field.value = key;
+        filterPapers();
+      }
+    }
+    field.addEventListener("input", filterPapers);
+    document.getElementById("publication-index").addEventListener("click", (event) => {
+      if (event.target.closest("a")) clearFilter();
+    });
+    window.addEventListener("hashchange", followFragment);
+    if (location.hash) followFragment();
+    else filterPapers();
+  })();
+</script>
 
 <style>
   #publication-index {
