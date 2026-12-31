@@ -549,6 +549,12 @@
     else filterPapers();
   })();
 </script> <style>
+  #publication-list [id] {
+    scroll-margin-top: 6rem;
+  }
+  #publication-list [id]:target > .title {
+    color: var(--global-theme-color);
+  }
   #publication-index {
     display: flex;
     flex-wrap: wrap;
@@ -626,7 +632,7 @@ ninja.data = [{
     },
   },{id: "nav-contributions",
           title: "contributions",
-          description: "Selected results in signal recovery, sensing and wireless communications.",
+          description: "My results in wireless capacity, super-resolution, massive access, signal recovery and information theory.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/contributions/";
