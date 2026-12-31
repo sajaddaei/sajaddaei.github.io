@@ -175,3 +175,5 @@ nav_order: 3.25
     font-weight: 700;
   }
 </style>
+
+<script defer src="/assets/paper-citations.js"></script>
