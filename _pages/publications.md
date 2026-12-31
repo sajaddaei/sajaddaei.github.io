@@ -4,7 +4,7 @@ permalink: /publications/
 title: publications
 description: Journal articles, conference papers, and preprints in mathematical signal processing, inverse problems, optimization, and wireless systems.
 nav: true
-nav_order: 2
+nav_order: 3.25
 ---
 
 <!-- Add papers to _bibliography/papers.bib. The BibTeX type determines the section. -->
