@@ -572,3 +572,5 @@ html[data-theme="dark"] .sc-portfolio {
     updateRates();
   })();
 </script>
+
+<script defer src="/assets/paper-citations.js"></script>
