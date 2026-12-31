@@ -117,3 +117,5 @@ and research seminars, including the award-winning
 GOOD SENSE proposal at IEEE GLOBECOM 2025.
 
 [Explore talks and presentation slides](/talks/)
+
+<script defer src="/assets/paper-citations.js"></script>
