@@ -111,6 +111,12 @@ nav_order: 3.25
 </script>
 
 <style>
+  #publication-list [id] {
+    scroll-margin-top: 6rem;
+  }
+  #publication-list [id]:target > .title {
+    color: var(--global-theme-color);
+  }
   #publication-index {
     display: flex;
     flex-wrap: wrap;
