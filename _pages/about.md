@@ -69,7 +69,9 @@ Before joining KTH in 2022, I was a postdoctoral researcher at EURECOM, France. 
 - [Super-resolution, continuous-domain estimation and near-field sensing](/contributions/#resolution)
 - [Massive random access and blind inference](/contributions/#access)
 - [Mathematical signal processing, compressed sensing and inverse problems](/contributions/#recovery)
-- [Information theory, privacy and quantum signal processing](/contributions/#information)
+- [Information theory](/contributions/#information)
+- [Privacy](/contributions/#privacy)
+- [Quantum signal processing](/contributions/#quantum)
 - Optimization and mathematical foundations of artificial intelligence
 
 ## Research Projects
