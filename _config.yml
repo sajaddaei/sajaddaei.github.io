@@ -312,6 +312,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "assets/pdf/GREAT_Daei_v1.pdf"
+    values:
+      sitemap: true
 
 sass:
   style: compressed
