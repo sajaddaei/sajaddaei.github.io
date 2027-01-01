@@ -1,10 +1,10 @@
 ---
 layout: page
-title: contributions
+title: Research Contributions
 permalink: /contributions/
 nav: true
 nav_order: 1
-description: My results in wireless capacity, super-resolution, massive access, signal recovery and information theory.
+description: Selected original results, theoretical guarantees, algorithms and research proposals, with supporting publications.
 ---
 
 <style>
@@ -134,20 +134,22 @@ html[data-theme="dark"] .sc-portfolio {
 </style>
 
 <div class="sc-portfolio" id="contributions-top">
-<p class="sc-intro">How much information can a receiver recover from a changing channel, a crowded spectrum or a handful of measurements? I derive limits on what is recoverable and design algorithms that reach those limits under explicit conditions.</p>
+<p class="sc-intro">My research studies how signal geometry, statistical structure and available measurements determine what can be recovered, estimated or communicated. The contributions below explain each scientific advance, its significance, and the mathematical or experimental evidence supporting it.</p>
 <nav class="sc-index" aria-label="Research topics">
   <a href="#rates">Capacity</a>
   <a href="#resolution">Super-resolution</a>
   <a href="#access">Massive access</a>
   <a href="#recovery">Signal recovery</a>
-  <a href="#information">Information and privacy</a>
+  <a href="#information">Information theory</a>
+  <a href="#privacy-research">Privacy</a>
+  <a href="#quantum-research">Quantum signal processing</a>
 </nav>
 <div class="sc-group" id="rates">
   <h2><span class="sc-no">01</span>Wireless capacity and channel dynamics</h2>
   <section class="sd-topic" id="spectral-efficiency" aria-labelledby="spectral-efficiency-heading">
     <div class="sc-tag">Massive MIMO · Random matrix theory</div>
-    <h3 id="spectral-efficiency-heading">Predicting an ergodic capacity bound from SINR mean and variance</h3>
-    <p class="sc-words">When the signal-to-interference-plus-noise ratio (SINR) drops, the link loses more data rate than it gains from an equal rise. For a multi-user massive MIMO uplink with aging channels, I derived a second-order deterministic equivalent for the expected achievable rate using both the mean and the variance of the SINR.</p>
+    <h3 id="spectral-efficiency-heading">A second-order deterministic equivalent for ergodic spectral efficiency</h3>
+    <p class="sc-words">How accurately can we predict the achievable communication rate over a randomly changing wireless channel? Conventional mean-based approximations neglect the impact of fluctuations in the signal-to-interference-plus-noise ratio (SINR). For massive MIMO with aging channels, I derived deterministic equivalents for both the mean and variance of the SINR and combined them into a second-order expression for expected achievable spectral efficiency.</p>
     <div class="sc-formula">
       <div class="sc-tag">My proposed rate expression · Theorem 2, Eq. (34)</div>
   <div class="sc-eq sc-main-eq" role="math" aria-label="R is approximately R circle, equal to log base two of one plus mu circle, minus v circle over twice the natural logarithm of two times the square of one plus mu circle.">
@@ -155,16 +157,16 @@ html[data-theme="dark"] .sc-portfolio {
     <span class="sc-correction">− <span class="sc-fraction"><span><i>v</i><sup>∘</sup></span><span>2 ln(2) (1 + <i>μ</i><sup>∘</sup>)<sup>2</sup></span></span></span>
   </div>
       <div class="sc-rate-terms">
-        <p><b>Rate at the mean SINR</b> The first term treats the link as steady. It uses <i>μ</i><sup>∘</sup>, my deterministic equivalent for the mean SINR.</p>
-        <p><b>Rate lost to fluctuations</b> I subtract a correction based on <i>v</i><sup>∘</sup>, my deterministic equivalent for the SINR variance. It estimates how much the first term overstates the average rate.</p>
+        <p><b>Mean-based approximation</b> The first term evaluates the rate function at <i>μ</i><sup>∘</sup>, my deterministic equivalent for the mean SINR.</p>
+        <p><b>Second-order correction</b> I subtract a correction based on <i>v</i><sup>∘</sup>, my deterministic equivalent for the SINR variance. It estimates how much the first term overstates the average rate.</p>
       </div>
       <p class="sc-rate-target">I predict the achievable rate <span><i>R</i> = 𝔼[log<sub>2</sub>(1 + γ)]</span> in bits/s/Hz, where γ is the instantaneous SINR. This rate is a lower bound on ergodic capacity <span>(<i>R</i> ≤ <i>C</i><sub>erg</sub>)</span>. My expression <i>R</i><sup>∘</sup> estimates this bound.</p>
     </div>
     <div class="sc-test" id="rate-example">
       <div class="sc-test-intro">
         <div class="sc-tag">Interactive example</div>
-        <h4>How much rate does the link lose?</h4>
-        <p id="rate-hint">The link spends half its time at each SINR level. Move the slider to vary the spread while keeping the mean SINR at 3 on a linear scale.</p>
+        <h4>Comparing the three rate expressions</h4>
+        <p id="rate-hint">The link has two equally likely SINR values. Move the slider to change the variance while keeping the mean SINR at 3 (linear scale).</p>
         <label for="sinr-spread">SINR spread <span>Variance <strong id="rate-variance">5.0625</strong></span></label>
         <input type="range" id="sinr-spread" min="0" max="3" step="0.05" value="2.25" aria-describedby="rate-hint" />
         <div class="sc-scale"><span>Steady link</span><span>Largest swings</span></div>
@@ -178,19 +180,19 @@ html[data-theme="dark"] .sc-portfolio {
       </div>
       <div class="sc-meters" aria-live="polite" aria-atomic="true">
         <div class="sc-tag">Rates in bits/s/Hz</div>
-        <div class="sc-reading"><span>Rate if the SINR stayed at 3</span> <b>2.000</b></div>
-        <p class="sc-calculation">log<sub>2</sub>(1 + 3)</p>
+        <div class="sc-reading"><span>Conventional mean-based approximation</span> <b>2.000</b></div>
+        <p class="sc-calculation">log<sub>2</sub>(1 + 𝔼[γ]) · Jensen upper bound</p>
         <div class="sc-track" aria-hidden="true"><span style="width:100%"></span></div>
-        <div class="sc-reading sc-predicted"><span>My prediction from SINR mean and variance</span> <b id="rate-est">1.772</b></div>
-        <p class="sc-calculation">2.000 − <span id="rate-penalty">0.228</span> for SINR fluctuations</p>
+        <div class="sc-reading sc-predicted"><span>My proposed second-order approximation</span> <b id="rate-est">1.772</b></div>
+        <p class="sc-calculation">log<sub>2</sub>(1 + μ) − v / [2 ln(2)(1 + μ)<sup>2</sup>]<br />2.000 − <span id="rate-penalty">0.228</span></p>
         <div class="sc-track" aria-hidden="true"><span id="rate-est-bar" style="width:88.59%"></span></div>
-        <div class="sc-reading"><span>Actual average rate across both states</span> <b id="rate-true">1.726</b></div>
-        <p class="sc-calculation" id="rate-exact-formula">(0.807 + 2.644) / 2</p>
+        <div class="sc-reading"><span>Exact expected spectral efficiency</span> <b id="rate-true">1.726</b></div>
+        <p class="sc-calculation">𝔼[log<sub>2</sub>(1 + γ)]<br /><span id="rate-exact-formula">(0.807 + 2.644) / 2</span></p>
         <div class="sc-track" aria-hidden="true"><span id="rate-true-bar" style="width:86.28%"></span></div>
-        <p id="rate-result">Including the variance reduces the prediction error from <b>0.274</b> to <b>0.046</b> bits/s/Hz.</p>
+        <p id="rate-result">Prediction error drops from <b>0.274</b> to <b>0.046</b> bits/s/Hz, a reduction of <b>83.2%</b> in this example.</p>
       </div>
     </div>
-    <p class="sc-impact">The example uses the exact SINR mean and variance. In the full channel model, I derived deterministic equivalents for both from spatial and temporal channel statistics. I used the resulting rate expression to design beamformers, choose pilot spacing and divide power between pilots and data. <a href="https://arxiv.org/pdf/2405.07882#page=9">Figure 3</a> compares my prediction with averages over 10,000 simulated channel realizations.</p>
+    <p class="sc-impact">The example uses the exact moments μ = 𝔼[γ] and v = Var(γ). In the full channel model, I derived deterministic equivalents for both from spatial and temporal channel statistics. I used the resulting rate expression to design beamformers, choose pilot spacing and divide power between pilots and data. <a href="https://arxiv.org/pdf/2405.07882#page=9">Figure 3</a> compares my prediction with averages over 10,000 simulated channel realizations.</p>
     <div class="sc-meta">IEEE Transactions on Wireless Communications · 2026</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TWC.2025.3637076" aria-label="Journal article — Massive MIMO · Random matrix theory">Journal article</a><a href="https://arxiv.org/pdf/2405.07882#page=7" aria-label="Theorem 2 — Massive MIMO · Random matrix theory">Theorem 2</a><a href="https://arxiv.org/pdf/2405.07882#page=9" aria-label="Figure 3 — Massive MIMO · Random matrix theory">Figure 3</a></div>
     <details class="sc-more">
@@ -212,8 +214,8 @@ html[data-theme="dark"] .sc-portfolio {
   </section>
   <section class="sd-topic" id="pilots" aria-labelledby="pilots-heading">
     <div class="sc-tag">Pilot spacing and beamforming</div>
-    <h3 id="pilots-heading">When is a fresh channel estimate worth a lost data symbol?</h3>
-    <p class="sc-words">Every pilot improves what the receiver knows about the channel but takes a symbol away from data. I derived an average-rate objective for nonstationary Rician channels and used it to select pilot spacing and divide power between training and data.</p>
+    <h3 id="pilots-heading">Optimizing training and data transmission when channels age</h3>
+    <p class="sc-words">Frequent training improves channel estimates but leaves fewer symbols and less power for data. I derived an average-rate objective for nonstationary Rician channels that captures this trade-off. The objective guides the choice of pilot spacing and the allocation of power between training and data.</p>
     <div class="sc-meta">IEEE Transactions on Communications · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TCOMM.2024.3490500" aria-label="Journal article — Pilot spacing and beamforming">Journal article</a><a href="https://arxiv.org/abs/2401.13368" aria-label="Open version — Pilot spacing and beamforming">Open version</a></div>
     <details class="sc-more">
@@ -231,8 +233,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="near-field" aria-labelledby="near-field-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">A mathematical theory of near-field super-resolution</div>
-    <h3 id="near-field-heading">Resolving sources by wavefront curvature</h3>
-    <p class="sc-words">I proved conditions under which a finite array can recover point sources exactly, even when their directions nearly coincide. The key is wavefront curvature. Sources at different ranges leave different phase patterns across the array. The theorem allows continuous angles and a finite grid of ranges.</p>
+    <h3 id="near-field-heading">Exact recovery of nearly aligned sources using wavefront curvature</h3>
+    <p class="sc-words">Near-field sources at different distances can produce distinct wavefront curvatures even when their arrival angles nearly coincide. I derived an aperture condition for exact recovery of admissible sources by convex optimization in a noiseless Fresnel model with continuous angles and a finite range grid. This establishes how range information can help separate sources that are difficult to resolve by angle alone.</p>
     <div class="sc-meta">Preprint · 2026</div>
     <div class="sc-links"><a href="https://arxiv.org/abs/2609.31299" aria-label="Preprint — A mathematical theory of near-field super-resolution">Preprint</a><a href="https://doi.org/10.5281/zenodo.22944092" aria-label="Code — A mathematical theory of near-field super-resolution">Code</a></div>
     </div>
@@ -247,8 +249,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="gridless" aria-labelledby="gridless-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Living Off the Grid · IEEE SPAWC Best Paper</div>
-    <h3 id="gridless-heading">Resolving two paths from 20 measurements of a 64-antenna array</h3>
-    <p class="sc-words">I used inverse range to represent each propagation path as a structured rank-one matrix. This lets a convex program estimate both range and angle continuously from compressed antenna measurements. In the paper’s noiseless experiment, it localized both paths to the resolution of the peak search.</p>
+    <h3 id="gridless-heading">Continuous range-angle recovery from compressed measurements</h3>
+    <p class="sc-words">Discretizing source ranges can introduce errors when the true locations lie between grid points. I used inverse range to represent each path as a structured rank-one matrix and developed a convex formulation that keeps both range and angle continuous. In a noiseless numerical experiment, 20 compressed measurements of a 64-antenna array localized two separated paths to the resolution of the peak search.</p>
     <div class="sc-meta">IEEE SPAWC · 2026</div>
     <div class="sc-links"><a href="https://arxiv.org/abs/2604.10234" aria-label="Award paper — Living Off the Grid · IEEE SPAWC Best Paper">Award paper</a><a href="https://arxiv.org/pdf/2604.10234#page=4" aria-label="Experiment — Living Off the Grid · IEEE SPAWC Best Paper">Experiment</a><a href="https://arxiv.org/abs/2612.29674" aria-label="Chebyshev preprint — Living Off the Grid · IEEE SPAWC Best Paper">Chebyshev preprint</a></div>
     </div>
@@ -267,8 +269,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="boundary" aria-labelledby="boundary-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">When Near Becomes Far</div>
-    <h3 id="boundary-heading">Where does the far field begin?</h3>
-    <p class="sc-words">I defined the far-field boundary as the shortest distance beyond which the plane-wave model stays within a chosen error tolerance. For a 64-element array at 300 GHz, the worst-element error criterion put that boundary at 56 m, about 28 times the Rayleigh reference.</p>
+    <h3 id="boundary-heading">An error-controlled mathematical definition of the far-field boundary</h3>
+    <p class="sc-words">The distance at which a plane-wave model becomes accurate depends on the tolerated modeling error. I defined the far-field boundary as the shortest distance beyond which the chosen error criterion is satisfied. For one 64-element array at 300 GHz, the worst-element error criterion yielded 56 m, compared with a Rayleigh reference of about 2 m.</p>
     <div class="sc-meta">IEEE GLOBECOM · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/GLOBECOM59602.2025.11431789" aria-label="Paper — When Near Becomes Far">Paper</a><a href="https://arxiv.org/abs/2505.07743" aria-label="Open version — When Near Becomes Far">Open version</a><a href="/near-field-animations/" aria-label="Animations — When Near Becomes Far">Animations</a><a href="/talks/#globecom-2025" aria-label="Slides — When Near Becomes Far">Slides</a></div>
     </div>
@@ -283,8 +285,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="fourier" aria-labelledby="fourier-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Two-dimensional Fourier super-resolution</div>
-    <h3 id="fourier-heading">A 29% reduction in the separation sufficient for exact recovery</h3>
-    <p class="sc-words">In joint work, I helped construct a two-dimensional dual certificate that lowered the sufficient separation between point sources from 2.38/<i>f</i><sub>c</sub> to 1.68/<i>f</i><sub>c</sub> at the same frequency cutoff. This expands the class of images for which convex recovery has a proof.</p>
+    <h3 id="fourier-heading">Reduced separation requirements for exact 2D super-resolution</h3>
+    <p class="sc-words">Separation conditions provide rigorous exact-recovery guarantees for point sources observed through limited Fourier data. I derived conditions based on a two-dimensional dual certificate that reduced the sufficient separation from 2.38/fc to 1.68/fc at the same frequency cutoff, a 29.4% reduction. The theorem expands the class of noiseless scenes covered by a rigorous recovery guarantee.</p>
     <div class="sc-meta">IEEE Transactions on Signal Processing · 2019</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TSP.2019.2916744" aria-label="Paper — Two-dimensional Fourier super-resolution">Paper</a><a href="https://arxiv.org/pdf/1711.08239#page=3" aria-label="Theorem 3.1 — Two-dimensional Fourier super-resolution">Theorem 3.1</a></div>
     </div>
@@ -300,8 +302,8 @@ html[data-theme="dark"] .sc-portfolio {
   <div class="sc-pair">
   <section class="sd-topic" id="calibration" aria-labelledby="calibration-heading">
     <div class="sc-tag">Positioning-oriented calibration</div>
-    <h3 id="calibration-heading">Which hardware errors actually hide a source’s position?</h3>
-    <p class="sc-words">I separated the position information carried by amplitude from the information carried by calibrated phase. The distinction makes it possible to choose which sensor pairs to calibrate and how much of a fixed signal budget to spend on calibration.</p>
+    <h3 id="calibration-heading">Identifying the calibration measurements needed for accurate positioning</h3>
+    <p class="sc-words">Unknown hardware phase and delay errors can obscure the geometric information needed to locate a source. I separated the positioning information carried by amplitude from that carried by calibrated phase and derived a condition for nonsingular local position information. This makes it possible to design calibration and sensing measurements jointly under a fixed signal budget.</p>
     <div class="sc-meta">Research Square preprint · 2026</div>
     <div class="sc-links"><a href="https://doi.org/10.21203/rs.3.rs-11526566/v1" aria-label="Preprint — Positioning-oriented calibration">Preprint</a></div>
     <details class="sc-more">
@@ -312,8 +314,8 @@ html[data-theme="dark"] .sc-portfolio {
   </section>
   <section class="sd-topic" id="fusion" aria-labelledby="fusion-heading">
     <div class="sc-tag">One Target, Many Views</div>
-    <h3 id="fusion-heading">Several data transmissions can locate one moving target</h3>
-    <p class="sc-words">I developed a pilot-free uplink framework that combines the views of a target from several transmitters. The receiver uses delay, Doppler shift and arrival angle to localize targets while decoding the users’ messages.</p>
+    <h3 id="fusion-heading">Collaborative target localization using ordinary data transmissions</h3>
+    <p class="sc-words">Reflections of data transmissions from different users provide complementary views of a moving target. I developed a pilot-free uplink framework that jointly estimates continuous delay, Doppler shift and arrival angle while decoding user messages. The framework enables localization by combining information across users.</p>
     <div class="sc-meta">WiOpt · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.23919/WiOpt66569.2025.11123413" aria-label="Paper — One Target, Many Views">Paper</a><a href="https://arxiv.org/abs/2505.01223" aria-label="Open version — One Target, Many Views">Open version</a><a href="/talks/#collaborative-isac" aria-label="Slides — One Target, Many Views">Slides</a></div>
     <details class="sc-more">
@@ -330,8 +332,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="bgod" aria-labelledby="bgod-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Blind goal-oriented detection · BGOOD</div>
-    <h3 id="bgod-heading">A detector whose size is independent of the silent population</h3>
-    <p class="sc-words">What changes if the same device transmits while the number of registered devices grows from two to a billion? For a fixed array and observation window, the size of my detection problem stays the same. I introduced a goal-oriented formulation that extracts directions of arrival directly, so adding silent devices introduces no new optimization variables.</p>
+    <h3 id="bgod-heading">BGOOD — Detection optimization independent of the silent population</h3>
+    <p class="sc-words">Conventional device detection can introduce a variable for every registered device, although most devices may be silent. I developed a blind goal-oriented detector that estimates arrival directions directly. For a fixed array and observation window, adding silent devices introduces no new optimization variables. Angular separation and the number of active devices still matter.</p>
     <div class="sc-meta">IEEE Transactions on Signal Processing · 2023</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TSP.2023.3254140" aria-label="Paper — Blind goal-oriented detection · BGOOD">Paper</a><a href="https://arxiv.org/abs/2205.07092" aria-label="Open version — Blind goal-oriented detection · BGOOD">Open version</a><a href="/talks/#bgod" aria-label="Slides — Blind goal-oriented detection · BGOOD">Slides</a></div>
     </div>
@@ -351,8 +353,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="demixing" aria-labelledby="demixing-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Timely and Painless Breakups</div>
-    <h3 id="demixing-heading">Separating users even when their echoes arrive together</h3>
-    <p class="sc-words">I derived a convex method that recovers multiple messages and continuous path delays from a single mixture without knowing the channels in advance. The separation condition applies within each user’s channel. Paths belonging to different users may coincide.</p>
+    <h3 id="demixing-heading">Joint recovery of multiple messages and unknown propagation channels</h3>
+    <p class="sc-words">Multiple users can transmit simultaneously through channels with unknown path delays. I derived a convex method that recovers their messages and continuous path delays from a single mixture, up to scaling ambiguities. The sufficient separation condition applies within each user's channel, allowing paths from different users to coincide.</p>
     <div class="sc-meta">IEEE Transactions on Information Theory · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TIT.2025.3566885" aria-label="Paper — Timely and Painless Breakups">Paper</a><a href="https://arxiv.org/abs/2406.17393" aria-label="Open version — Timely and Painless Breakups">Open version</a><a href="/talks/#offgrid-demixing" aria-label="Slides — Timely and Painless Breakups">Slides</a></div>
     </div>
@@ -368,8 +370,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="great" aria-labelledby="great-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Geometry-Guided Reuse for Efficient Asynchronous Transmission</div>
-    <h3 id="great-heading">The busiest direction determines how many distinct resources are needed</h3>
-    <p class="sc-words">I developed GREAT to keep each message tied to its sender. Devices that the array may confuse receive distinct waveform classes. Well-separated devices reuse them. In the interval model without repetitions, the minimum number of protected slot–class pairs equals the largest overlap of guarded angular intervals.</p>
+    <h3 id="great-heading">GREAT — Geometry-guided waveform reuse for massive asynchronous connectivity</h3>
+    <p class="sc-words">When users transmit simultaneously, the receiver must associate each message with its originating device. I developed GREAT to let angularly well-separated devices reuse waveform classes while protecting devices the array may confuse. In the guarded angular-interval model without repetitions, the minimum number of protected slot–class pairs equals the maximum number of overlapping intervals.</p>
     <div class="sc-meta">Single-author preprint · December 2026</div>
     <div class="sc-links"><a href="/assets/pdf/GREAT_Daei_v1.pdf" aria-label="Preprint PDF — Geometry-Guided Reuse for Efficient Asynchronous Transmission">Preprint PDF</a></div>
     </div>
@@ -384,8 +386,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="good-sense" aria-labelledby="good-sense-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">GOOD SENSE · Award-winning research proposal</div>
-    <h3 id="good-sense-heading">Can a network keep sensing as a billion devices register?</h3>
-    <p class="sc-words">I proposed a receiver that uses the same transmissions to identify active devices and sense objects through their reflections. The central objective is to keep the number of detectable objects independent of how many registered devices remain silent.</p>
+    <h3 id="good-sense-heading">A proposal for scalable joint device detection and environmental sensing</h3>
+    <p class="sc-words">Wireless transmissions can convey user messages and reveal objects through reflections. I proposed a receiver architecture that uses the same transmissions to identify active devices and sense the surroundings. Its design objective is to maintain reliable sensing as the number of registered but silent devices grows.</p>
     <div class="sc-meta">IEEE GLOBECOM · 2025 · Best Proposal for Industry Research Collaboration</div>
     <div class="sc-links"><a href="/assets/pdf/GOOD_SENSE_GLOBECOM_2025.pdf" aria-label="Proposal slides — GOOD SENSE · Award-winning research proposal">Proposal slides</a><a href="/talks/#good-sense" aria-label="Award and talk — GOOD SENSE · Award-winning research proposal">Award and talk</a></div>
     </div>
@@ -399,7 +401,7 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="outliers" aria-labelledby="outliers-heading">
     <div class="sc-tag">Radar and spectral estimation</div>
     <h3 id="outliers-heading">Separating physical echoes from impulsive interference</h3>
-    <p class="sc-words">An isolated corrupted sample can resemble evidence of a target. I worked on convex methods that model the coherent spectral lines across recordings and the sparse outliers separately, so the receiver can estimate both from the same data.</p>
+    <p class="sc-words">Impulsive corruption can produce isolated samples that resemble target echoes. I worked on convex methods that model coherent spectral lines across recordings and sparse outliers separately. The resulting formulation estimates both from the same measurements, with guarantees depending on the signal, corruption and separation assumptions.</p>
     <div class="sc-meta">Signal Processing · 2023</div>
     <div class="sc-links"><a href="https://doi.org/10.1016/j.sigpro.2022.108786" aria-label="Demixing paper — Radar and spectral estimation">Demixing paper</a><a href="https://arxiv.org/abs/2004.00259" aria-label="Open version — Radar and spectral estimation">Open version</a></div>
     <details class="sc-more">
@@ -419,8 +421,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="tv" aria-labelledby="tv-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Living Near the Edge · Total variation</div>
-    <h3 id="tv-heading">How jump patterns shape sample complexity</h3>
-    <p class="sc-words">How many random linear measurements does it take to recover a piecewise constant signal? I derived a formula that predicts this threshold for total variation minimization from the locations and directions of the jumps. In simulations, the average prediction closely tracked the transition from failure to exact recovery.</p>
+    <h3 id="tv-heading">The geometry of jumps determines sample complexity</h3>
+    <p class="sc-words">How many random linear measurements are needed to recover a piecewise-constant signal? I derived a formula that predicts the recovery threshold from the locations and directions of its jumps, in addition to their number. The numerical results show that the average prediction closely tracks the phase transition from failure to exact recovery.</p>
     <div class="sc-meta">IEEE Transactions on Information Theory · 2020</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TIT.2019.2940673" aria-label="Paper — Living Near the Edge · Total variation">Paper</a><a href="https://arxiv.org/pdf/1909.03392#page=4" aria-label="Theorem 1 and Table I — Living Near the Edge · Total variation">Theorem 1 and Table I</a></div>
     </div>
@@ -438,8 +440,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="phase-transition" aria-labelledby="phase-transition-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Analysis sparsity · Conic geometry</div>
-    <h3 id="phase-transition-heading">How much error hides in a predicted measurement threshold?</h3>
-    <p class="sc-words">I derived an error bound for the Stojnić upper estimate of the statistical dimension. It identifies when this computable estimate closely tracks the recovery threshold, including cases with redundant analysis operators where an earlier error bound is too loose to be useful.</p>
+    <h3 id="phase-transition-heading">Quantifying the accuracy of compressed sensing phase-transition predictions</h3>
+    <p class="sc-words">The statistical dimension of a descent cone predicts the recovery threshold for Gaussian measurements, but its commonly used upper estimate is often much easier to compute. I derived a bound on the gap between this estimate and the true statistical dimension under weak decomposability. The result gives conditions under which the normalized gap vanishes, including examples with redundant analysis operators where an earlier error bound is too loose.</p>
     <div class="sc-meta">IEEE Transactions on Information Theory · 2019</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TIT.2019.2920640" aria-label="Paper — Analysis sparsity · Conic geometry">Paper</a><a href="https://arxiv.org/abs/1806.10583" aria-label="Open version — Analysis sparsity · Conic geometry">Open version</a></div>
     </div>
@@ -454,8 +456,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="priors" aria-labelledby="priors-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Optimal weighting with prior information</div>
-    <h3 id="priors-heading">Turning prior knowledge into a measurement budget</h3>
-    <p class="sc-words">I derived weights that translate the probability of a signal block being active into a recovery penalty. Under Gaussian sensing, the optimally weighted joint recovery threshold asymptotically matches the sum of the thresholds for recovering the groups separately.</p>
+    <h3 id="priors-heading">Optimal recovery weights informed by prior knowledge</h3>
+    <p class="sc-words">Different signal blocks can have different probabilities of being active. I derived optimal weights that convert these probabilities into recovery penalties, so more likely blocks are penalized less. Under the asymptotic Gaussian sensing assumptions, the optimally weighted joint recovery threshold matches the sum of the thresholds for recovering the groups separately.</p>
     <div class="sc-meta">IEEE Transactions on Signal Processing · 2019 and Signal Processing · 2026</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TSP.2019.2931209" aria-label="Block sparsity — Optimal weighting with prior information">Block sparsity</a><a href="https://doi.org/10.1016/j.sigpro.2026.110673" aria-label="Weighted analysis — Optimal weighting with prior information">Weighted analysis</a></div>
     </div>
@@ -474,8 +476,8 @@ html[data-theme="dark"] .sc-portfolio {
   </section>
   <section class="sd-topic" id="one-bit" aria-labelledby="one-bit-heading">
     <div class="sc-tag">Adaptive one-bit sensing</div>
-    <h3 id="one-bit-heading">One bit per measurement, geometric decay in the error bound</h3>
-    <p class="sc-words">Each measurement answers a yes-or-no question. By moving the comparison thresholds after each round, the next questions concentrate on what remains uncertain. In joint work, the reconstruction error bound shrinks by a factor of two per round.</p>
+    <h3 id="one-bit-heading">Adaptive one-bit sensing with geometrically decreasing error bounds</h3>
+    <p class="sc-words">A binary measurement reveals only whether a signal exceeds a chosen threshold. I contributed to an adaptive recovery method that updates these thresholds after each round. With enough Gaussian measurements per round, the high-probability reconstruction error bound for bounded dictionary-sparse signals decreases by a factor of two per round.</p>
     <div class="sc-meta">EURASIP Journal on Advances in Signal Processing · 2022</div>
     <div class="sc-links"><a href="https://doi.org/10.1186/s13634-022-00878-z" aria-label="Paper — Adaptive one-bit sensing">Paper</a><a href="https://arxiv.org/pdf/1805.07784" aria-label="Theorem 1 — Adaptive one-bit sensing">Theorem 1</a></div>
     <details class="sc-more">
@@ -487,8 +489,8 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="matrix" aria-labelledby="matrix-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Low-rank matrix recovery and completion</div>
-    <h3 id="matrix-heading">Trust each predicted direction according to its accuracy</h3>
-    <p class="sc-words">A previous estimate of a matrix may predict one direction almost perfectly and miss another. I helped develop a weighted nuclear norm that assigns a different penalty to each principal direction, translating subspace alignment into a recovery guarantee.</p>
+    <h3 id="matrix-heading">Exploiting the geometry of prior subspaces in low-rank matrix recovery</h3>
+    <p class="sc-words">Prior knowledge about a matrix can be accurate in some subspace directions and inaccurate in others. I contributed to a weighted nuclear norm that assigns different penalties to principal directions according to their alignment with the true subspaces. The resulting recovery guarantee quantifies the role of these angles, measurement noise and approximate low rank.</p>
     <div class="sc-meta">IEEE Transactions on Signal Processing · 2022</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TSP.2022.3169896" aria-label="Paper — Low-rank matrix recovery and completion">Paper</a><a href="https://arxiv.org/abs/2005.10878" aria-label="Open version — Low-rank matrix recovery and completion">Open version</a></div>
     </div>
@@ -509,7 +511,7 @@ html[data-theme="dark"] .sc-portfolio {
   <section class="sd-topic" id="imaging" aria-labelledby="imaging-heading">
     <div class="sc-tag">Computational imaging</div>
     <h3 id="imaging-heading">Reconstructing sharp binary shapes from blurred samples</h3>
-    <p class="sc-words">A camera blurs a shape before it samples it. In joint work, I helped turn reconstruction on a finer grid into a structured low-rank problem by arranging the unknown pixels in a Hankel matrix.</p>
+    <p class="sc-words">Blur and coarse sampling obscure the boundaries of binary shapes. I contributed to a reconstruction approach that arranges unknown finer-grid pixels in a structured low-rank Hankel matrix. The formulation exploits this structure while fitting the available measurements in noiseless and noisy settings.</p>
     <div class="sc-meta">IEEE Transactions on Image Processing · 2020</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TIP.2019.2950512" aria-label="Paper — Computational imaging">Paper</a></div>
     <details class="sc-more">
@@ -520,8 +522,8 @@ html[data-theme="dark"] .sc-portfolio {
   </section>
   <section class="sd-topic" id="structure" aria-labelledby="structure-heading">
     <div class="sc-tag">Statistical signal processing</div>
-    <h3 id="structure-heading">Which variables carry the signal?</h3>
-    <p class="sc-words">In sparse channel estimation, I used noise statistics to identify active channel taps before fitting their amplitudes. A related question arises when two high-dimensional datasets share information through only a few variables.</p>
+    <h3 id="structure-heading">Identifying informative variables in sparse estimation</h3>
+    <p class="sc-words">In sparse channel estimation, identifying which channel taps are active can simplify estimation of their amplitudes. I used noise statistics to guide that selection before fitting the amplitudes. Related work extends sparse variable selection to finding correlations between high-dimensional datasets through a small subset of variables.</p>
     <div class="sc-meta">LVA/ICA · 2015 and OpenReview preprint · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.1007/978-3-319-22482-4_40" aria-label="Channel estimation — Statistical signal processing">Channel estimation</a><a href="https://openreview.net/forum?id=3Zkyc6x6Uk" aria-label="Sparse CCA preprint — Statistical signal processing">Sparse CCA preprint</a></div>
     <details class="sc-more">
@@ -535,12 +537,29 @@ html[data-theme="dark"] .sc-portfolio {
   <div class="sc-group-end"><a href="#contributions-top">Back to topics ↑</a></div>
 </div>
 <div class="sc-group" id="information">
-  <h2><span class="sc-no">05</span>Information, privacy and computation</h2>
+  <h2><span class="sc-no">05</span>Information theory and distributed computation</h2>
+  <section class="sd-topic" id="computing" aria-labelledby="computing-heading">
+    <div class="sc-tag">Distributed computing</div>
+    <h3 id="computing-heading">Reducing distributed computation through sparse matrix factorization</h3>
+    <p class="sc-words">Many requested functions can share the same intermediate calculations. I contributed to a formulation that maps the allocation of computations to servers into a sparse matrix factorization problem for linearly separable requests. This links each zero in the assignment to a potential reduction in computational workload.</p>
+    <div class="sc-meta">IEEE Information Theory Workshop · 2023</div>
+    <div class="sc-links"><a href="https://doi.org/10.1109/ITW55543.2023.10160241" aria-label="Paper — Distributed computing">Paper</a><a href="https://arxiv.org/abs/2301.03448" aria-label="Open version — Distributed computing">Open version</a></div>
+    <details class="sc-more">
+      <summary>The factorization</summary>
+      <p>For linearly separable requests, the two factors describe the operations performed at the servers and the combinations available to the users. Under sufficient sparsity, basis pursuit can recover a low-workload assignment. The companion study examines the communication cost.</p>
+      <div class="sc-work"><a href="/publications/#khalesi2023multi">Distributed computing via compressed sensing</a><small>IEEE ITW 2023</small></div>
+      <div class="sc-work"><a href="/publications/#hussein2024communication">Communication-efficient computing via matrix factorization</a><small>IEEE CL 2024</small></div>
+    </details>
+  </section>
+  <div class="sc-group-end"><a href="#contributions-top">Back to topics ↑</a></div>
+</div>
+<div class="sc-group" id="privacy-research">
+  <h2><span class="sc-no">06</span>Privacy</h2>
   <section class="sd-topic" id="privacy" aria-labelledby="privacy-heading">
     <div class="sc-split"><div>
     <div class="sc-tag">Sparse point-wise privacy leakage</div>
-    <h3 id="privacy-heading">A single binary disclosure can attain the optimum</h3>
-    <p class="sc-words">I helped develop a privacy criterion that limits both how many sensitive outcomes a disclosure affects and how much it reveals about them. In the high-privacy quadratic model with an invertible leakage matrix, two equally likely output symbols suffice for optimal utility.</p>
+    <h3 id="privacy-heading">Fundamental utility limits under sparse privacy leakage</h3>
+    <p class="sc-words">A privacy mechanism may need to limit both the number of sensitive outcomes affected by a disclosure and the information revealed about them. I contributed to a sparse point-wise privacy criterion that captures these two restrictions. In the high-privacy quadratic model with an invertible leakage matrix, two equally likely output symbols suffice to attain optimal utility.</p>
     <div class="sc-meta">IEEE International Symposium on Information Theory · 2026</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/ISIT62367.2026.11653658" aria-label="ISIT paper — Sparse point-wise privacy leakage">ISIT paper</a><a href="https://arxiv.org/abs/2601.07523" aria-label="Open version — Sparse point-wise privacy leakage">Open version</a></div>
     </div>
@@ -557,24 +576,14 @@ html[data-theme="dark"] .sc-portfolio {
       <div class="sc-work"><a href="/publications/#zamani2024semantic">Semantic communications with privacy constraints</a><small>IZS 2024</small></div>
     </details>
   </section>
-  <div class="sc-pair">
-  <section class="sd-topic" id="computing" aria-labelledby="computing-heading">
-    <div class="sc-tag">Distributed computing</div>
-    <h3 id="computing-heading">Designing a computation by solving a sparse inverse problem</h3>
-    <p class="sc-words">Several users can request functions built from the same intermediate calculations. In joint work, I helped reformulate the assignment of these calculations to servers as sparse matrix factorization. Each zero in the assignment can save a computation.</p>
-    <div class="sc-meta">IEEE Information Theory Workshop · 2023</div>
-    <div class="sc-links"><a href="https://doi.org/10.1109/ITW55543.2023.10160241" aria-label="Paper — Distributed computing">Paper</a><a href="https://arxiv.org/abs/2301.03448" aria-label="Open version — Distributed computing">Open version</a></div>
-    <details class="sc-more">
-      <summary>The factorization</summary>
-      <p>For linearly separable requests, the two factors describe the operations performed at the servers and the combinations available to the users. Under sufficient sparsity, basis pursuit can recover a low-workload assignment. The companion study examines the communication cost.</p>
-      <div class="sc-work"><a href="/publications/#khalesi2023multi">Distributed computing via compressed sensing</a><small>IEEE ITW 2023</small></div>
-      <div class="sc-work"><a href="/publications/#hussein2024communication">Communication-efficient computing via matrix factorization</a><small>IEEE CL 2024</small></div>
-    </details>
-  </section>
+  <div class="sc-group-end"><a href="#contributions-top">Back to topics ↑</a></div>
+</div>
+<div class="sc-group" id="quantum-research">
+  <h2><span class="sc-no">07</span>Quantum signal processing</h2>
   <section class="sd-topic" id="quantum" aria-labelledby="quantum-heading">
     <div class="sc-tag">Quantum signal processing · Q-SPARSE</div>
-    <h3 id="quantum-heading">A quantum subspace test for range and angle</h3>
-    <p class="sc-words">In joint work on Q-SPARSE, I studied how to score a candidate source location without first preparing every covariance eigenvector. The algorithm encodes the candidate wavefront as a quantum state and uses spectral filtering to measure its overlap with the signal subspace.</p>
+    <h3 id="quantum-heading">Quantum subspace methods for continuous range-angle estimation</h3>
+    <p class="sc-words">Locating a source using covariance eigenspaces can require preparing many eigenvectors. I contributed to Q-SPARSE, which encodes candidate source wavefronts as quantum states. Spectral filtering then evaluates their overlap with the signal subspace without first preparing every covariance eigenvector.</p>
     <div class="sc-meta">Preprints · 2026</div>
     <div class="sc-links"><a href="https://arxiv.org/abs/2609.38500" aria-label="Q-SPARSE — Quantum signal processing · Q-SPARSE">Q-SPARSE</a><a href="https://arxiv.org/abs/2612.23260" aria-label="Finite-shot analysis — Quantum signal processing · Q-SPARSE">Finite-shot analysis</a><a href="https://arxiv.org/abs/2611.16049" aria-label="Waveform design — Quantum signal processing · Q-SPARSE">Waveform design</a></div>
     <details class="sc-more">
@@ -586,7 +595,6 @@ html[data-theme="dark"] .sc-portfolio {
       <div class="sc-work"><a href="/publications/#laskar2026quantumroadmap">Quantum machine learning, its promise and limits</a><small>Preprint 2026</small></div>
     </details>
   </section>
-  </div>
   <div class="sc-group-end"><a href="#contributions-top">Back to topics ↑</a></div>
 </div>
 <nav class="sc-footer" aria-label="More on my research">
@@ -637,7 +645,8 @@ html[data-theme="dark"] .sc-portfolio {
         result.textContent = 'With such small fluctuations, both predictions are within 0.001 bits/s/Hz of the actual average.';
       } else {
         const residual = correctedError < 0.001 ? 'less than 0.001' : correctedError.toFixed(3);
-        result.textContent = 'Including the variance reduces the prediction error from ' + firstError.toFixed(3) + ' to ' + residual + ' bits/s/Hz.';
+        const improvement = 100 * (1 - correctedError / firstError);
+        result.textContent = 'Prediction error drops from ' + firstError.toFixed(3) + ' to ' + residual + ' bits/s/Hz, a reduction of ' + improvement.toFixed(1) + '% in this example.';
       }
     };
     slider.addEventListener('input', updateRates);
