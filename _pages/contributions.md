@@ -313,14 +313,17 @@ html[data-theme="dark"] .sc-portfolio {
     </details>
   </section>
   <section class="sd-topic" id="fusion" aria-labelledby="fusion-heading">
-    <div class="sc-tag">One Target, Many Views</div>
-    <h3 id="fusion-heading">Collaborative target localization using ordinary data transmissions</h3>
-    <p class="sc-words">Reflections of data transmissions from different users provide complementary views of a moving target. I developed a pilot-free uplink framework that jointly estimates continuous delay, Doppler shift and arrival angle while decoding user messages. The framework enables localization by combining information across users.</p>
+    <div class="sc-tag">One Target, Many Views · Collaborative ISAC</div>
+    <h3 id="fusion-heading">Turning communication users into a distributed sensing network without dedicated pilots</h3>
+    <p class="sc-words">Adding users to a conventional uplink can increase interference. I proposed a different use of multi-user diversity: each data-bearing transmission illuminates the same moving target from a different position and with a different velocity. The base station jointly decodes the unknown messages and extracts continuous delay, Doppler shift and angle-of-arrival from their echoes, using three-dimensional atomic-norm super-resolution and known user codebooks.</p>
+    <p class="sc-impact"><strong>What is new:</strong> Rather than estimating the target independently from each user and combining the final estimates, I developed collaborative fusion techniques that combine the users’ dual-polynomial evidence before extracting common target parameters. For example, when user locations are known, the different reflected path lengths provide complementary geometric constraints that can resolve ambiguities in a single view.</p>
+    <p class="sc-impact"><strong>Why it matters:</strong> The same transmissions that carry information can also improve environmental sensing. This makes multi-user diversity a potential source of both localization accuracy and communication reliability without allocating dedicated pilot signals for this task. In the paper’s simplified delay-only simulation at 5 dB, increasing from one to five users reduced the target-to-base-station distance mean absolute error from approximately 35 m to 1–2 m (<a href="https://arxiv.org/pdf/2505.01223#page=6">Fig. 3(b)</a>).</p>
     <div class="sc-meta">WiOpt · 2025</div>
     <div class="sc-links"><a href="https://doi.org/10.23919/WiOpt66569.2025.11123413" aria-label="Paper — One Target, Many Views">Paper</a><a href="https://arxiv.org/abs/2505.01223" aria-label="Open version — One Target, Many Views">Open version</a><a href="/talks/#collaborative-isac" aria-label="Slides — One Target, Many Views">Slides</a></div>
     <details class="sc-more">
-      <summary>Signal model</summary>
-      <p>The transmitters send OFDM data. Known signal structure and sparse propagation allow the receiver to recover the continuous parameters jointly. The paper compares the resulting target estimates and data recovery with single-view processing in numerical experiments.</p>
+      <summary>Mathematical approach and numerical evidence</summary>
+      <p>The framework models the pilot-free OFDM uplink as a blind three-dimensional super-resolution problem in a sparse millimeter-wave multipath channel. Atomic-norm minimization and semidefinite programming provide an estimation framework for the continuous parameters and unknown transmitted data. The fusion step processes the users’ dual polynomials jointly through weighted or pointwise combination and codebook alignment. See <a href="https://arxiv.org/html/2505.01223v1#S4">Section IV</a>.</p>
+      <p>Separate numerical experiments at 0 dB compare collaborative and non-collaborative angle-of-arrival and message estimation. The collaborative methods reduce angle estimation and symbol errors in the illustrated settings (<a href="https://arxiv.org/pdf/2505.01223#page=7">Fig. 4</a>). These figures demonstrate the benefits in the tested scenarios; they are not universal performance guarantees. Pilot-free here means that the users do not transmit dedicated pilots; the receiver exploits known codebooks and channel structure.</p>
       <div class="sc-work"><a href="/publications/#daei2025one">One Target, Many Views</a><small>WiOpt 2025</small></div>
     </details>
   </section>
