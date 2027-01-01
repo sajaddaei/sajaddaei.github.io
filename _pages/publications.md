@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
+title: Publications
 description: Journal articles, conference papers, and preprints in mathematical signal processing, inverse problems, optimization, and wireless systems.
 nav: true
 nav_order: 3.25
@@ -15,7 +15,10 @@ nav_order: 3.25
   <a href="#posters">Posters <span>{% bibliography_count --query @misc %}</span></a>
 </nav>
 
-<p><input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter" aria-label="Filter publications"></p>
+<div class="publication-controls">
+  <div class="publication-field"><label for="bibsearch">Search publications</label><input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Title, author or year" aria-label="Search publications by title, author or year"></div>
+  <div class="publication-field publication-type"><label for="publication-type">Publication type</label><select id="publication-type"><option value="">All types</option><option value="journal-articles">Journal articles</option><option value="conference-papers">Conference papers</option><option value="preprints">Preprints</option><option value="posters">Posters</option></select></div>
+</div>
 <p id="publication-results" role="status" aria-live="polite" hidden></p>
 
 <div class="publications" id="publication-list">
@@ -53,6 +56,7 @@ nav_order: 3.25
   (() => {
     const field = document.getElementById("bibsearch");
     const results = document.getElementById("publication-results");
+    const kind = document.getElementById("publication-type");
     const normalize = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const sections = Array.from(document.querySelectorAll("#publication-list section"), (section) => ({
       section,
@@ -71,7 +75,7 @@ nav_order: 3.25
         for (const { list, year, rows } of lists) {
           let matches = 0;
           for (const { row, text } of rows) {
-            row.hidden = !words.every((word) => text.includes(word));
+            row.hidden = (!!kind.value && section.id !== kind.value) || !words.every((word) => text.includes(word));
             if (!row.hidden) matches++;
           }
           list.hidden = matches === 0;
@@ -81,11 +85,12 @@ nav_order: 3.25
         section.hidden = count === 0;
         total += count;
       }
-      results.hidden = !query;
-      results.textContent = total ? total + (total === 1 ? " result" : " results") : "No matching publications. Try a different title, author, or year.";
+      results.hidden = !query && !kind.value;
+      results.textContent = total ? total + (total === 1 ? " result" : " results") : "No matching publications. Try a different title, author, year or publication type.";
     }
     function clearFilter() {
       field.value = "";
+      kind.value = "";
       filterPapers();
     }
     function followFragment() {
@@ -101,6 +106,7 @@ nav_order: 3.25
       }
     }
     field.addEventListener("input", filterPapers);
+    kind.addEventListener("change", filterPapers);
     document.getElementById("publication-index").addEventListener("click", (event) => {
       if (event.target.closest("a")) clearFilter();
     });
@@ -111,6 +117,13 @@ nav_order: 3.25
 </script>
 
 <style>
+  .publication-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem 1rem;margin:0 0 .75rem;max-width:100%}
+  .publication-field{display:flex;flex-direction:column;gap:.3rem;flex:1 1 270px;max-width:440px}
+  .publication-type{flex:0 1 220px;max-width:100%}
+  .publication-field label{font-size:.86rem;font-weight:600;margin:0;color:var(--global-text-color)}
+  .publication-field input,.publication-field select{box-sizing:border-box;width:100%;min-height:42px;border:1px solid var(--global-divider-color,#bbb);border-radius:6px;padding:.55rem .65rem;background:var(--global-bg-color);color:var(--global-text-color);font-size:1rem}
+  .publication-field :is(input,select):focus-visible{outline:2px solid var(--global-theme-color);outline-offset:2px}
+  @media(max-width:590px){.publication-field{max-width:100%;flex:1 1 100%}}
   #publication-list [id] {
     scroll-margin-top: 6rem;
   }
