@@ -72,18 +72,43 @@ html[data-theme="dark"] .sc-portfolio {
 .sc-portfolio .sc-fraction > span {padding:.08em .25em}
 .sc-portfolio .sc-fraction > span:first-child {border-bottom:1.25px solid currentColor}
 .sc-portfolio .sc-formula p,.sc-portfolio .sc-impact {margin:.75rem 0 0;line-height:1.55;font-size:1rem}
-.sc-portfolio .sc-test {display:grid;grid-template-columns:1fr 1fr;gap:1.9rem;margin:1.3rem 0 1.1rem;padding:1.35rem;background:var(--sc-soft);border-radius:12px}
+.sc-portfolio .sc-test {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:1.9rem;margin:1.3rem 0 1.1rem;padding:1.35rem;background:var(--sc-soft);border-radius:12px}
 .sc-portfolio .sc-test h3 {font-size:1.28rem;margin-bottom:.55rem}
 .sc-portfolio .sc-test p {font-size:.95rem;margin:0;line-height:1.48}
-.sc-portfolio .sc-test label,.sc-portfolio .sc-scale,.sc-portfolio .sc-meters > div {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;font-size:.925rem}
+.sc-portfolio .sc-test label,.sc-portfolio .sc-scale,.sc-portfolio .sc-meters .sc-reading {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;font-size:.925rem}
 .sc-portfolio .sc-test label {margin:.95rem 0 0;font-weight:500}
 .sc-portfolio .sc-test input {width:100%;display:block;cursor:pointer;margin:.35rem 0;accent-color:var(--sc-accent);height:1.5rem}
-.sc-portfolio .sc-test .sc-scale,.sc-portfolio .sc-test #rate-hint {font-size:.835rem;color:var(--sc-muted)}
+.sc-portfolio .sc-test .sc-scale {font-size:.835rem;color:var(--sc-muted)}
 .sc-portfolio .sc-track {border-radius:.5rem;overflow:hidden;height:.55rem;background:var(--sc-rule);margin:.3rem 0 .72rem}
 .sc-portfolio .sc-track span {height:100%;background:var(--sc-muted)}
 .sc-portfolio #rate-est-bar {background:var(--sc-purple)}
 .sc-portfolio #rate-true-bar {background:var(--sc-accent)}
 .sc-portfolio .sc-test :is(b,strong) {font-variant-numeric:tabular-nums;font-weight:600}
+.sc-portfolio .sc-formula > .sc-tag {text-align:center;letter-spacing:.065em;margin-bottom:.75rem}
+.sc-portfolio .sc-main-eq {font-size:clamp(1.05rem,3.8vw,1.65rem);padding:.1rem 0 .45rem}
+.sc-portfolio .sc-rate-terms {display:grid;grid-template-columns:1fr 1fr;gap:1.55rem;margin:.75rem 0}
+.sc-portfolio .sc-rate-terms p {margin:0;font-size:.965rem;line-height:1.48}
+.sc-portfolio .sc-rate-terms b {display:block;font-weight:600;margin-bottom:.15rem}
+.sc-portfolio .sc-rate-terms p:last-child b {color:var(--sc-accent)}
+.sc-portfolio .sc-formula .sc-rate-target {border-top:1px solid var(--sc-rule);padding-top:.75rem;font-size:.94rem}
+.sc-portfolio .sc-rate-target span {white-space:nowrap;font-family:'Cambria Math',Georgia,serif;font-size:1.07em}
+.sc-portfolio .sc-states {color:inherit;width:100%;margin:.9rem 0 0;font-size:.9rem;line-height:1.4;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sc-portfolio .sc-states :is(td,th) {text-align:right;padding:.35rem 0;border:0;border-bottom:1px solid var(--sc-rule);font-weight:400;background:transparent}
+.sc-portfolio .sc-states th:first-child {text-align:left}
+.sc-portfolio .sc-states thead th {font-size:.82rem;color:var(--sc-muted);font-weight:500}
+.sc-portfolio .sc-meters .sc-tag {margin-bottom:.75rem}
+.sc-portfolio .sc-meters .sc-reading {font-size:.97rem;font-weight:500;line-height:1.3}
+.sc-portfolio .sc-meters .sc-reading b {font-size:1.12rem;font-variant-numeric:tabular-nums}
+.sc-portfolio .sc-meters .sc-predicted {color:var(--sc-purple);font-weight:600}
+.sc-portfolio .sc-meters .sc-calculation {margin:.13rem 0 .33rem;color:var(--sc-muted);font-size:.885rem;font-variant-numeric:tabular-nums}
+.sc-portfolio #rate-result {margin-top:1rem;border-left:3px solid var(--sc-purple);padding:.1rem 0 .1rem .75rem;font-size:.95rem;font-weight:500;line-height:1.45}
+.sc-portfolio .sc-test label span {font-weight:400;color:var(--sc-muted)}
+.sc-portfolio #rate-variance {color:var(--sc-ink);font-variant-numeric:tabular-nums}
+@media(max-width:700px) {
+  .sc-portfolio .sc-rate-terms {grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .sc-portfolio .sc-meters {border-top:1px solid var(--sc-rule);padding-top:1rem}
+  .sc-portfolio .sc-main-eq {font-size:clamp(1.03rem,4.55vw,1.45rem)}
+}
 .sc-portfolio .sc-footer {display:flex;gap:.85rem 1.5rem;flex-wrap:wrap;border-top:1px solid var(--sc-rule);padding-top:1.3rem;margin-top:1.2rem}
 @media(max-width:700px) {
   .sc-portfolio .sc-pair,.sc-portfolio .sc-test,.sc-portfolio .sc-split {grid-template-columns:minmax(0,1fr)}
@@ -121,24 +146,61 @@ html[data-theme="dark"] .sc-portfolio {
   <h2><span class="sc-no">01</span>Wireless capacity and channel dynamics</h2>
   <section class="sd-topic" id="spectral-efficiency" aria-labelledby="spectral-efficiency-heading">
     <div class="sc-tag">Massive MIMO · Random matrix theory</div>
-    <h3 id="spectral-efficiency-heading">A second-order deterministic equivalent for an ergodic capacity bound</h3>
-    <p class="sc-words">Two links with the same average signal quality can carry different data rates. I derived deterministic equivalents for both the mean and the variance of the signal-to-interference-plus-noise ratio (SINR) in a multi-user massive MIMO uplink with aging channels. I combined these first- and second-order statistics to predict the expected spectral efficiency. The variance term captures the rate penalty that a mean-only prediction misses.</p>
-<div class="sc-formula">
-  <div class="sc-eq" role="math" aria-label="Ergodic capacity is at least R, the expectation of log base two of one plus the SINR.">
-    <span><i>C</i><sub>erg</sub> ≥ <i>R</i> = 𝔼[log<sub>2</sub>(1 + γ)]</span>
-  </div>
+    <h3 id="spectral-efficiency-heading">Predicting an ergodic capacity bound from SINR mean and variance</h3>
+    <p class="sc-words">When the signal-to-interference-plus-noise ratio (SINR) drops, the link loses more data rate than it gains from an equal rise. For a multi-user massive MIMO uplink with aging channels, I derived a second-order deterministic equivalent for the expected achievable rate using both the mean and the variance of the SINR.</p>
+    <div class="sc-formula">
+      <div class="sc-tag">My proposed rate expression · Theorem 2, Eq. (34)</div>
   <div class="sc-eq sc-main-eq" role="math" aria-label="R is approximately R circle, equal to log base two of one plus mu circle, minus v circle over twice the natural logarithm of two times the square of one plus mu circle.">
     <span><i>R</i> ≈ <i>R</i><sup>∘</sup> = log<sub>2</sub>(1 + <i>μ</i><sup>∘</sup>)</span>
     <span class="sc-correction">− <span class="sc-fraction"><span><i>v</i><sup>∘</sup></span><span>2 ln(2) (1 + <i>μ</i><sup>∘</sup>)<sup>2</sup></span></span></span>
   </div>
-  <p>Here γ is the instantaneous SINR. The first-order statistic <b>μ°</b> approximates 𝔼[γ]. The second-order statistic <b>v°</b> approximates Var(γ). The achievable rate <b>R</b> lower-bounds ergodic capacity. The second-order deterministic equivalent <b>R°</b> predicts that rate in bits/s/Hz.</p>
-</div>
-<p class="sc-impact">I used this rate expression to design beamformers, place pilots and allocate power between training and data. <a href="https://arxiv.org/pdf/2405.07882#page=9">Figure 3</a> compares the prediction with averages over 10,000 channel realizations across several propagation scenarios.</p>
+      <div class="sc-rate-terms">
+        <p><b>Rate at the mean SINR</b> The first term treats the link as steady. It uses <i>μ</i><sup>∘</sup>, my deterministic equivalent for the mean SINR.</p>
+        <p><b>Rate lost to fluctuations</b> I subtract a correction based on <i>v</i><sup>∘</sup>, my deterministic equivalent for the SINR variance. It estimates how much the first term overstates the average rate.</p>
+      </div>
+      <p class="sc-rate-target">I predict the achievable rate <span><i>R</i> = 𝔼[log<sub>2</sub>(1 + γ)]</span> in bits/s/Hz, where γ is the instantaneous SINR. This rate is a lower bound on ergodic capacity <span>(<i>R</i> ≤ <i>C</i><sub>erg</sub>)</span>. My expression <i>R</i><sup>∘</sup> estimates this bound.</p>
+    </div>
+    <div class="sc-test" id="rate-example">
+      <div class="sc-test-intro">
+        <div class="sc-tag">Interactive example</div>
+        <h4>How much rate does the link lose?</h4>
+        <p id="rate-hint">The link spends half its time at each SINR level. Move the slider to vary the spread while keeping the mean SINR at 3 on a linear scale.</p>
+        <label for="sinr-spread">SINR spread <span>Variance <strong id="rate-variance">5.0625</strong></span></label>
+        <input type="range" id="sinr-spread" min="0" max="3" step="0.05" value="2.25" aria-describedby="rate-hint" />
+        <div class="sc-scale"><span>Steady link</span><span>Largest swings</span></div>
+        <table class="sc-states" aria-label="SINR and achievable rate in the two equally likely states">
+          <thead><tr><th scope="col">Link state</th><th scope="col">SINR</th><th scope="col">Rate (bits/s/Hz)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Weaker</th><td id="rate-low">0.75</td><td id="rate-low-r">0.807</td></tr>
+            <tr><th scope="row">Stronger</th><td id="rate-high">5.25</td><td id="rate-high-r">2.644</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sc-meters" aria-live="polite" aria-atomic="true">
+        <div class="sc-tag">Rates in bits/s/Hz</div>
+        <div class="sc-reading"><span>Rate if the SINR stayed at 3</span> <b>2.000</b></div>
+        <p class="sc-calculation">log<sub>2</sub>(1 + 3)</p>
+        <div class="sc-track" aria-hidden="true"><span style="width:100%"></span></div>
+        <div class="sc-reading sc-predicted"><span>My prediction from SINR mean and variance</span> <b id="rate-est">1.772</b></div>
+        <p class="sc-calculation">2.000 − <span id="rate-penalty">0.228</span> for SINR fluctuations</p>
+        <div class="sc-track" aria-hidden="true"><span id="rate-est-bar" style="width:88.59%"></span></div>
+        <div class="sc-reading"><span>Actual average rate across both states</span> <b id="rate-true">1.726</b></div>
+        <p class="sc-calculation" id="rate-exact-formula">(0.807 + 2.644) / 2</p>
+        <div class="sc-track" aria-hidden="true"><span id="rate-true-bar" style="width:86.28%"></span></div>
+        <p id="rate-result">Including the variance reduces the prediction error from <b>0.274</b> to <b>0.046</b> bits/s/Hz.</p>
+      </div>
+    </div>
+    <p class="sc-impact">The example uses the exact SINR mean and variance. In the full channel model, I derived deterministic equivalents for both from spatial and temporal channel statistics. I used the resulting rate expression to design beamformers, choose pilot spacing and divide power between pilots and data. <a href="https://arxiv.org/pdf/2405.07882#page=9">Figure 3</a> compares my prediction with averages over 10,000 simulated channel realizations.</p>
     <div class="sc-meta">IEEE Transactions on Wireless Communications · 2026</div>
     <div class="sc-links"><a href="https://doi.org/10.1109/TWC.2025.3637076" aria-label="Journal article — Massive MIMO · Random matrix theory">Journal article</a><a href="https://arxiv.org/pdf/2405.07882#page=7" aria-label="Theorem 2 — Massive MIMO · Random matrix theory">Theorem 2</a><a href="https://arxiv.org/pdf/2405.07882#page=9" aria-label="Figure 3 — Massive MIMO · Random matrix theory">Figure 3</a></div>
     <details class="sc-more">
-      <summary>How I derived the SINR mean and variance</summary>
-      <p>For a minimum mean-square error (MMSE) receiver, the spatial and temporal correlations of the changing channel enter the random-matrix equations for both SINR statistics. The analysis assumes a growing receive array and uniformly bounded spectral norms of the channel-estimate covariance matrices. Theorem 2 gives the deterministic equivalents. Appendix C uses the second-order expansion of the logarithm to connect them to the expected rate.</p>
+      <summary>How I derived the variance correction and the two SINR statistics</summary>
+      <p><b>Why the correction is negative.</b> The rate function <i>f</i>(γ) = log<sub>2</sub>(1 + γ) is concave. By Jensen’s inequality, evaluating it at the mean SINR overestimates the average rate whenever the SINR fluctuates. Expanding about the mean <i>μ</i> = 𝔼[γ], the linear term averages to zero. The quadratic term gives the leading correction.</p>
+      <div class="sc-eq" role="math" aria-label="The expected rate is approximately the rate at the mean plus one half times the second derivative at the mean times the SINR variance.">
+        <span>𝔼[<i>f</i>(γ)] ≈ <i>f</i>(<i>μ</i>)</span><span>+ ½ <i>f</i>″(<i>μ</i>) Var(γ)</span>
+      </div>
+      <p>Because <i>f</i>″(<i>μ</i>) = −1 / [ln(2) (1 + <i>μ</i>)<sup>2</sup>], the correction subtracts a rate penalty. <a href="https://arxiv.org/pdf/2405.07882#page=15">Appendix C, Eqs. (83)–(86)</a> gives the expansion. Higher-order terms can matter when the fluctuations are large.</p>
+      <p><b>How I compute the two inputs.</b> For a minimum mean-square error (MMSE) receiver, I used random matrix theory to express both SINR statistics in terms of the channel correlations, transmit beams, interference and noise. This lets me predict the rate without averaging over thousands of channel realizations for each design. The analysis assumes a growing receive array and uniformly bounded spectral norms of the channel-estimate covariance matrices.</p>
 <p>In Equation (35), let <b>A</b> be the covariance of the estimated channel of user 1 and let <b>B</b> = <b>w</b>(<i>t</i>)<b>w</b>(<i>t</i>)<sup>H</sup> describe the transmit beam. The two deterministic equivalents are</p>
 <div class="sc-moments" role="math" aria-label="Deterministic equivalents of the mean and variance of the SINR from Equation 35">
   <div><span>μ<sup>∘</sup> = <i>P</i><sub>d,1</sub> α₁²</span> <span>⟨<b>A</b>, <b>B</b> ⊗ <b>T</b>(ρ<sub>d</sub>)⟩</span></div>
@@ -147,25 +209,6 @@ html[data-theme="dark"] .sc-portfolio {
 <p>Here <i>P</i><sub>d,1</sub> is the data power of user 1, α₁ is its large-scale channel coefficient and ρ<sub>d</sub> is the noise variance. The brackets denote the matrix inner product and ⊗ the Kronecker product. The matrices <b>T</b> and <b>T</b>′ follow from the fixed-point system and linear equations in <a href="https://arxiv.org/pdf/2405.07882#page=7">Theorem 2, Equations (30)–(37)</a>.</p>
       <div class="sc-work"><a href="/publications/#daei2025exploiting">Spatial and temporal correlations in massive MIMO</a><small>IEEE TWC 2026</small></div>
     </details>
-<div class="sc-test" id="rate-example">
-  <div class="sc-test-intro">
-    <div class="sc-tag">Interactive example</div>
-    <h4>Same mean SINR, different rates</h4>
-    <p>A link spends equal time at two SINR levels. Change their spread while keeping the mean at 3 on a linear scale.</p>
-    <label for="sinr-spread">SINR levels <strong id="rate-levels">1 and 5</strong></label>
-    <input type="range" id="sinr-spread" min="0" max="3" step="0.05" value="2" aria-describedby="rate-hint" />
-    <div class="sc-scale"><span>Steady</span><span>Highly variable</span></div>
-  </div>
-  <div class="sc-meters" aria-live="polite" aria-atomic="true">
-    <div><span>Mean alone</span><b>2.000</b></div>
-    <div class="sc-track"><span style="width:100%"></span></div>
-    <div><span>Second-order estimate</span><b id="rate-est">1.820</b></div>
-    <div class="sc-track"><span id="rate-est-bar" style="width:90.98%"></span></div>
-    <div><span>Exact average</span><b id="rate-true">1.792</b></div>
-    <div class="sc-track"><span id="rate-true-bar" style="width:89.62%"></span></div>
-    <p id="rate-hint">Rates in bits/s/Hz. This two-state example uses exact moments to isolate the variance correction. The paper evaluates the full channel model.</p>
-  </div>
-</div>
   </section>
   <section class="sd-topic" id="pilots" aria-labelledby="pilots-heading">
     <div class="sc-tag">Pilot spacing and beamforming</div>
@@ -558,17 +601,44 @@ html[data-theme="dark"] .sc-portfolio {
     const byId = (id) => document.getElementById(id);
     const slider = byId('sinr-spread');
     if (!slider) return;
+    const mean = 3;
+    const baseline = Math.log2(1 + mean);
     const updateRates = () => {
       const d = Number(slider.value);
-      const levels = Number((3 - d).toFixed(2)) + ' and ' + Number((3 + d).toFixed(2));
-      const estimate = 2 - (d * d) / (32 * Math.LN2);
-      const exact = (Math.log2(4 - d) + Math.log2(4 + d)) / 2;
-      byId('rate-levels').textContent = levels;
-      slider.setAttribute('aria-valuetext', 'SINR levels ' + levels);
+      const low = mean - d;
+      const high = mean + d;
+      const variance = d * d;
+      const lowRate = Math.log2(1 + low);
+      const highRate = Math.log2(1 + high);
+      const exact = (lowRate + highRate) / 2;
+      const correction = variance / (2 * Math.LN2 * (1 + mean) ** 2);
+      const estimate = baseline - correction;
+      const firstError = Math.abs(baseline - exact);
+      const correctedError = Math.abs(estimate - exact);
+      const lowLabel = Number(low.toFixed(2));
+      const highLabel = Number(high.toFixed(2));
+      const varLabel = Number(variance.toFixed(4));
+      slider.setAttribute('aria-valuetext', 'SINR levels ' + lowLabel + ' and ' + highLabel + ', variance ' + varLabel);
+      byId('rate-low').textContent = lowLabel;
+      byId('rate-high').textContent = highLabel;
+      byId('rate-variance').textContent = varLabel;
+      byId('rate-low-r').textContent = lowRate.toFixed(3);
+      byId('rate-high-r').textContent = highRate.toFixed(3);
+      byId('rate-penalty').textContent = correction.toFixed(d && correction < 0.001 ? 5 : 3);
       byId('rate-est').textContent = estimate.toFixed(3);
       byId('rate-true').textContent = exact.toFixed(3);
-      byId('rate-est-bar').style.width = (50 * estimate) + '%';
-      byId('rate-true-bar').style.width = (50 * exact) + '%';
+      byId('rate-exact-formula').textContent = '(' + lowRate.toFixed(3) + ' + ' + highRate.toFixed(3) + ') / 2';
+      byId('rate-est-bar').style.width = (100 * estimate / baseline) + '%';
+      byId('rate-true-bar').style.width = (100 * exact / baseline) + '%';
+      const result = byId('rate-result');
+      if (d === 0) {
+        result.textContent = 'The SINR is constant. The variance correction is zero and all three rates coincide.';
+      } else if (firstError < 0.001) {
+        result.textContent = 'With such small fluctuations, both predictions are within 0.001 bits/s/Hz of the actual average.';
+      } else {
+        const residual = correctedError < 0.001 ? 'less than 0.001' : correctedError.toFixed(3);
+        result.textContent = 'Including the variance reduces the prediction error from ' + firstError.toFixed(3) + ' to ' + residual + ' bits/s/Hz.';
+      }
     };
     slider.addEventListener('input', updateRates);
     updateRates();
