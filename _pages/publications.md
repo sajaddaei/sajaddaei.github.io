@@ -8,6 +8,49 @@ nav_order: 3.25
 ---
 
 <!-- Add papers to _bibliography/papers.bib. The BibTeX type determines the section. -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sajaddaei.github.io/publications/#daei2026great",
+  "name": "GREAT: Geometry-Guided Reuse for Efficient Asynchronous Transmission",
+  "headline": "GREAT: Geometry-Guided Reuse for Efficient Asynchronous Transmission",
+  "author": {
+    "@type": "Person",
+    "name": "Sajad Daei",
+    "url": "https://sajaddaei.github.io/",
+    "affiliation": [
+      {
+        "@type": "Organization",
+        "name": "KTH Royal Institute of Technology"
+      },
+      {
+        "@type": "Organization",
+        "name": "Digital Futures"
+      }
+    ]
+  },
+  "datePublished": "2026-12-29",
+  "version": "1",
+  "creativeWorkStatus": "Preprint (not peer reviewed)",
+  "inLanguage": "en",
+  "abstract": "Massive wireless connectivity hinges on the ability to recover both information and its origin from short, overlapping transmissions with unknown arrival times. Limited waveform resources and finite spatial resolution can make sender-message associations fundamentally ambiguous, even without noise. We introduce Geometry-Guided Reuse for Efficient Asynchronous Transmission (GREAT), a grant-free framework that jointly exploits waveform and spatial distinguishability, reserving orthogonal resources for devices the array may confuse and reusing them across well-separated directions. We characterize the minimum packet resources required to separate angularly conflicting devices without repetitions and construct orthogonal waveform subspaces invariant under fractional delays within a guarded single-path receive window. This structure enables blind spatial recovery before timing acquisition through an exact decomposition of the atomic-norm estimation problem. For any finite unit-energy codebook sharing a nonzero reference, we prove that almost every phase rotation of that reference ensures message identifiability under unknown nonzero gains and continuous delays. We establish a positive separation margin against message exchanges across classes, even at coincident directions, and show that unequal arrival times can restore angular identifiability for identical messages. Under synchronized single-path conditions, GREAT achieves near-complete packet delivery at high access loads where conventional pilot-based receivers recover only a small fraction of the transmitted packets. For identical reports, delay diversity can markedly improve complete frame recovery, revealing a dual role of asynchrony in massive connectivity: a source of timing uncertainty, but also an exploitable source of diversity that enhances device separability and packet delivery per frame despite its associated airtime costs.",
+  "keywords": "asynchronous random access, atomic norm, massive connectivity, packet decoding, spatial reuse, waveform design",
+  "url": "https://sajaddaei.github.io/publications/#daei2026great",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://sajaddaei.github.io/assets/pdf/GREAT_Daei_v1.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "isAccessibleForFree": true,
+  "copyrightYear": 2026,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Sajad Daei"
+  }
+}
+</script>
 <nav id="publication-index" aria-label="Publication categories">
   <a href="#preprints">Preprints <span>{% bibliography_count --query @unpublished %}</span></a>
   <a href="#journal-articles">Journal Articles <span>{% bibliography_count --query @article %}</span></a>
